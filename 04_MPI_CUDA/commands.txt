@@ -1,0 +1,44 @@
+# Сборка и фактически использованные команды вычислений.
+# Ресурсы LSF: normal; один эксклюзивный узел, 20 процессорных слотов, 2 GPU exclusive_process, без MPS.
+# Команды mpiexec и taskset ниже исполнялись внутри этого выделения.
+source /polusfs/setenv/setup.SMPI
+cd /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6
+export OMP_DYNAMIC=FALSE
+export OMP_PROC_BIND=FALSE
+export OMP_WAIT_POLICY=PASSIVE
+unset XLSMPOPTS
+
+make ARCH=sm_60 HOST_COMP=mpicc OMPFLAG=-qsmp=omp poisson_serial poisson_omp poisson_mpi_profile poisson_hybrid poisson_cuda probe_gpu
+
+# Команды внутри выделения LSF. Рабочий каталог и пути сохранены из журналов.
+# Измерения времени: 3 повторения каждой команды; 8 итераций PCG.
+
+OMP_NUM_THREADS=1 mpiexec -n 2 --map-by core --bind-to core --report-bindings /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/poisson_cuda 17680 26520 1e-6 - 8
+OMP_NUM_THREADS=8 mpiexec -n 20 --map-by core --bind-to core --report-bindings /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/poisson_hybrid 17680 26520 1e-6 - 8
+OMP_NUM_THREADS=1 mpiexec -n 20 --map-by core --bind-to core --report-bindings /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/poisson_mpi_profile 17680 26520 1e-6 - 8
+OMP_NUM_THREADS=160 /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/poisson_omp 17680 26520 1e-6 - 8
+OMP_NUM_THREADS=1 taskset -c 0 /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/poisson_serial 17680 26520 1e-6 - 8
+
+# Полные решения для проверки правильности (без лимита в 8 итераций).
+
+OMP_NUM_THREADS=1 mpiexec -n 1 --map-by core --bind-to core --report-bindings /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/poisson_cuda 20 20 1e-6 /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/results/check_gpu1_20_20.txt
+OMP_NUM_THREADS=1 mpiexec -n 1 --map-by core --bind-to core --report-bindings /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/poisson_cuda 23 17 1e-6 /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/results/check_gpu1_23_17.txt
+OMP_NUM_THREADS=1 mpiexec -n 1 --map-by core --bind-to core --report-bindings /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/poisson_cuda 80 80 1e-6 /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/results/check_gpu1_80_80.txt
+OMP_NUM_THREADS=1 mpiexec -n 2 --map-by core --bind-to core --report-bindings /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/poisson_cuda 20 20 1e-6 /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/results/check_gpu2_20_20.txt
+OMP_NUM_THREADS=1 mpiexec -n 2 --map-by core --bind-to core --report-bindings /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/poisson_cuda 23 17 1e-6 /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/results/check_gpu2_23_17.txt
+OMP_NUM_THREADS=1 mpiexec -n 2 --map-by core --bind-to core --report-bindings /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/poisson_cuda 80 80 1e-6 /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/results/check_gpu2_80_80.txt
+OMP_NUM_THREADS=8 mpiexec -n 20 --map-by core --bind-to core --report-bindings /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/poisson_hybrid 20 20 1e-6 /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/results/check_hybrid20x8_20_20.txt
+OMP_NUM_THREADS=8 mpiexec -n 20 --map-by core --bind-to core --report-bindings /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/poisson_hybrid 23 17 1e-6 /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/results/check_hybrid20x8_23_17.txt
+OMP_NUM_THREADS=8 mpiexec -n 20 --map-by core --bind-to core --report-bindings /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/poisson_hybrid 80 80 1e-6 /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/results/check_hybrid20x8_80_80.txt
+OMP_NUM_THREADS=1 mpiexec -n 20 --map-by core --bind-to core --report-bindings /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/poisson_mpi_profile 20 20 1e-6 /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/results/check_mpi20_20_20.txt
+OMP_NUM_THREADS=1 mpiexec -n 20 --map-by core --bind-to core --report-bindings /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/poisson_mpi_profile 23 17 1e-6 /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/results/check_mpi20_23_17.txt
+OMP_NUM_THREADS=1 mpiexec -n 20 --map-by core --bind-to core --report-bindings /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/poisson_mpi_profile 80 80 1e-6 /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/results/check_mpi20_80_80.txt
+OMP_NUM_THREADS=160 /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/poisson_omp 20 20 1e-6 /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/results/check_openmp160_20_20.txt
+OMP_NUM_THREADS=160 /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/poisson_omp 23 17 1e-6 /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/results/check_openmp160_23_17.txt
+OMP_NUM_THREADS=160 /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/poisson_omp 80 80 1e-6 /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/results/check_openmp160_80_80.txt
+OMP_NUM_THREADS=1 taskset -c 0 /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/poisson_serial 20 20 1e-6 /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/results/check_serial_20_20.txt
+OMP_NUM_THREADS=1 taskset -c 0 /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/poisson_serial 23 17 1e-6 /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/results/check_serial_23_17.txt
+OMP_NUM_THREADS=1 taskset -c 0 /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/poisson_serial 80 80 1e-6 /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/results/check_serial_80_80.txt
+
+# Определение устройств CUDA:
+mpiexec -n 1 --map-by core --bind-to core --report-bindings /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/probe_gpu
