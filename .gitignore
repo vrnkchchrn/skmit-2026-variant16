@@ -1,0 +1,13 @@
+*.o
+*.obj
+*.exe
+__pycache__/
+*.pyc
+poisson_seq
+poisson_omp
+poisson_mpi
+poisson_serial
+poisson_hybrid
+poisson_cuda
+poisson_mpi_profile
+probe_gpu
