@@ -1,0 +1,348 @@
+[
+  {
+    "min": 140.873966163,
+    "max": 140.918939834,
+    "N": 26520,
+    "wall_times": [
+      140.92737433500588,
+      140.9206429682672,
+      140.88567140698433
+    ],
+    "variant": "serial",
+    "T": 1,
+    "P": 1,
+    "times": [
+      140.918939834,
+      140.912249783,
+      140.873966163
+    ],
+    "phases": {
+      "phase_stencil": 20.721263066333332,
+      "phase_mpi_halo": 0.0,
+      "phase_dot": 4.770978606,
+      "phase_packing": 0.0,
+      "phase_rollback": 0.0,
+      "phase_output": 0.0,
+      "solve_coeff": 61.922248951,
+      "solve_mpi_reduce": 0.0,
+      "phase_direction": 5.260967012,
+      "solve_mpi_halo": 0.0,
+      "phase_restart_vector": 4.810637728666666,
+      "phase_update": 37.59654732366667,
+      "solve_rollback": 0.0,
+      "solve_dot": 4.770978606,
+      "phase_allocation": 4.944883588666666,
+      "solve_output": 0.0,
+      "solve_stencil": 18.636013738666666,
+      "solve_direction": 5.260967012,
+      "solve_restart_vector": 4.810637728666666,
+      "phase_coeff": 61.922248951,
+      "solve_update": 37.59654732366667,
+      "solve_allocation": 4.944883588666666,
+      "phase_validation": 0.0,
+      "solve_packing": 0.0,
+      "phase_mpi_reduce": 0.0,
+      "solve_validation": 0.0
+    },
+    "benchmark_only": true,
+    "efficiency_unit": "CPU execution context",
+    "M": 17680,
+    "group": "capacity2",
+    "mean": 140.90171859333333,
+    "devices": [
+      [],
+      [],
+      []
+    ],
+    "steps": 8,
+    "efficiency": 1.0,
+    "speedup": 1.0
+  },
+  {
+    "min": 29.213782683,
+    "max": 29.267966159,
+    "N": 26520,
+    "wall_times": [
+      29.46270783804357,
+      29.49922082014382,
+      29.446355875581503
+    ],
+    "variant": "mpi20",
+    "T": 1,
+    "P": 20,
+    "times": [
+      29.226789353,
+      29.267966159,
+      29.213782683
+    ],
+    "phases": {
+      "phase_stencil": 6.767809307333334,
+      "phase_mpi_halo": 1.239431416,
+      "phase_dot": 0.5801098376666667,
+      "phase_packing": 0.0,
+      "phase_rollback": 0.0,
+      "phase_output": 0.0,
+      "solve_coeff": 3.4929613706666665,
+      "solve_mpi_reduce": 19.206866423333334,
+      "phase_direction": 0.972360005,
+      "solve_mpi_halo": 1.235143436,
+      "phase_restart_vector": 1.456519934,
+      "phase_update": 15.046039167333333,
+      "solve_rollback": 0.0,
+      "solve_dot": 0.5801098376666667,
+      "phase_allocation": 0.43121136666666665,
+      "solve_output": 0.0,
+      "solve_stencil": 6.098865879666667,
+      "solve_direction": 0.972360005,
+      "solve_restart_vector": 1.456519934,
+      "phase_coeff": 3.4929613706666665,
+      "solve_update": 15.046039167333333,
+      "solve_allocation": 0.43121136666666665,
+      "phase_validation": 0.08798430933333333,
+      "solve_packing": 0.0,
+      "phase_mpi_reduce": 19.777435054,
+      "solve_validation": 0.0
+    },
+    "benchmark_only": true,
+    "efficiency_unit": "CPU execution context",
+    "M": 17680,
+    "group": "capacity2",
+    "mean": 29.236179398333334,
+    "devices": [
+      [],
+      [],
+      []
+    ],
+    "steps": 8,
+    "efficiency": 0.24097149746140514,
+    "speedup": 4.819429949228103
+  },
+  {
+    "min": 20.355330784,
+    "max": 20.500758979,
+    "N": 26520,
+    "wall_times": [
+      20.520180387422442,
+      20.650393679738045,
+      20.511428210884333
+    ],
+    "variant": "openmp160",
+    "T": 160,
+    "P": 1,
+    "times": [
+      20.35562465,
+      20.500758979,
+      20.355330784
+    ],
+    "phases": {
+      "phase_stencil": 2.8714762196666666,
+      "phase_mpi_halo": 0.0,
+      "phase_dot": 1.3071044633333333,
+      "phase_packing": 0.0,
+      "phase_rollback": 0.0,
+      "phase_output": 0.0,
+      "solve_coeff": 3.4291307493333334,
+      "solve_mpi_reduce": 0.0,
+      "phase_direction": 1.6214902793333332,
+      "solve_mpi_halo": 0.0,
+      "phase_restart_vector": 0.885722737,
+      "phase_update": 5.228952216666666,
+      "solve_rollback": 0.0,
+      "solve_dot": 1.3071044633333333,
+      "phase_allocation": 3.913681330666667,
+      "solve_output": 0.0,
+      "solve_stencil": 2.638951345,
+      "solve_direction": 1.6214902793333332,
+      "solve_restart_vector": 0.885722737,
+      "phase_coeff": 3.4291307493333334,
+      "solve_update": 5.228952216666666,
+      "solve_allocation": 3.913681330666667,
+      "phase_validation": 0.0,
+      "solve_packing": 0.0,
+      "phase_mpi_reduce": 0.0,
+      "solve_validation": 0.0
+    },
+    "benchmark_only": true,
+    "efficiency_unit": "CPU execution context",
+    "M": 17680,
+    "group": "capacity2",
+    "mean": 20.403904804333333,
+    "devices": [
+      [],
+      [],
+      []
+    ],
+    "steps": 8,
+    "efficiency": 0.04316015731563823,
+    "speedup": 6.905625170502116
+  },
+  {
+    "min": 18.458727336,
+    "max": 18.568379004,
+    "N": 26520,
+    "wall_times": [
+      18.69756947271526,
+      18.812254762277007,
+      18.737109903246164
+    ],
+    "variant": "hybrid20x8",
+    "T": 8,
+    "P": 20,
+    "times": [
+      18.458727336,
+      18.568379004,
+      18.496322859
+    ],
+    "phases": {
+      "phase_stencil": 3.664114219,
+      "phase_mpi_halo": 0.971482195,
+      "phase_dot": 0.515574643,
+      "phase_packing": 0.0,
+      "phase_rollback": 0.0,
+      "phase_output": 0.0,
+      "solve_coeff": 2.995848477,
+      "solve_mpi_reduce": 9.384886661,
+      "phase_direction": 1.024211297,
+      "solve_mpi_halo": 0.9712996503333333,
+      "phase_restart_vector": 0.6981337666666667,
+      "phase_update": 8.245305768,
+      "solve_rollback": 0.0,
+      "solve_dot": 0.515574643,
+      "phase_allocation": 0.42556852766666664,
+      "solve_output": 0.0,
+      "solve_stencil": 3.3128743833333334,
+      "solve_direction": 1.024211297,
+      "solve_restart_vector": 0.6981337666666667,
+      "phase_coeff": 2.995848477,
+      "solve_update": 8.245305768,
+      "solve_allocation": 0.42556852766666664,
+      "phase_validation": 0.07219587566666667,
+      "solve_packing": 0.0,
+      "phase_mpi_reduce": 9.613899620666666,
+      "solve_validation": 0.0
+    },
+    "benchmark_only": true,
+    "efficiency_unit": "CPU execution context",
+    "M": 17680,
+    "group": "capacity2",
+    "mean": 18.507809733,
+    "devices": [
+      [],
+      [],
+      []
+    ],
+    "steps": 8,
+    "efficiency": 0.04758184538919981,
+    "speedup": 7.613095262271969
+  },
+  {
+    "min": 1.1609322,
+    "max": 1.17066877,
+    "N": 26520,
+    "wall_times": [
+      1.452477853745222,
+      1.456346495077014,
+      1.4439755231142044
+    ],
+    "variant": "gpu2",
+    "T": 1,
+    "P": 2,
+    "times": [
+      1.167592678,
+      1.17066877,
+      1.1609322
+    ],
+    "phases": {
+      "phase_stencil": 0.219100767,
+      "phase_mpi_halo": 0.0041547753333333335,
+      "phase_dot": 0.06383633066666666,
+      "phase_packing": 0.0004295146666666667,
+      "phase_rollback": 0.0,
+      "solve_h2d": 0.000646758,
+      "solve_coeff": 0.043019018666666665,
+      "phase_d2h": 0.000706309,
+      "phase_direction": 0.10667211666666666,
+      "solve_gpu_reduction": 0.0005511040000000001,
+      "solve_mpi_halo": 0.004075746666666667,
+      "phase_restart_vector": 0.03354623933333333,
+      "phase_update": 0.36455767299999997,
+      "phase_init": 0.18713942366666667,
+      "phase_h2d": 0.0007182733333333333,
+      "solve_dot": 0.05674850066666667,
+      "solve_output": 0.0,
+      "solve_stencil": 0.197187327,
+      "solve_rollback": 0.0,
+      "solve_direction": 0.10667211666666666,
+      "solve_restart_vector": 0.03354623933333333,
+      "phase_gpu_reduction": 0.0005844586666666667,
+      "phase_coeff": 0.043019018666666665,
+      "solve_update": 0.36455767299999997,
+      "solve_init": 0.18713942366666667,
+      "solve_d2h": 0.0006403673333333334,
+      "solve_mpi_reduce": 0.027603232666666668,
+      "phase_output": 0.0,
+      "solve_packing": 0.00038020266666666664,
+      "phase_mpi_reduce": 0.029383595,
+      "solve_finalize": 0.0,
+      "phase_finalize": 0.06520017166666667
+    },
+    "benchmark_only": true,
+    "efficiency_unit": "GPU",
+    "M": 17680,
+    "group": "capacity2",
+    "mean": 1.1663978826666668,
+    "devices": [
+      [
+        {
+          "total": 17071734784,
+          "binding": "polus-c4-ib.bmc.hpc.cs.msu.ru/0002:01:00.0",
+          "fraction": 0.8791,
+          "rank": 0,
+          "used": 15008319200
+        },
+        {
+          "total": 17071734784,
+          "binding": "polus-c4-ib.bmc.hpc.cs.msu.ru/0006:01:00.0",
+          "fraction": 0.8791,
+          "rank": 1,
+          "used": 15007187584
+        }
+      ],
+      [
+        {
+          "total": 17071734784,
+          "binding": "polus-c4-ib.bmc.hpc.cs.msu.ru/0002:01:00.0",
+          "fraction": 0.8791,
+          "rank": 0,
+          "used": 15008319200
+        },
+        {
+          "total": 17071734784,
+          "binding": "polus-c4-ib.bmc.hpc.cs.msu.ru/0006:01:00.0",
+          "fraction": 0.8791,
+          "rank": 1,
+          "used": 15007187584
+        }
+      ],
+      [
+        {
+          "total": 17071734784,
+          "binding": "polus-c4-ib.bmc.hpc.cs.msu.ru/0002:01:00.0",
+          "fraction": 0.8791,
+          "rank": 0,
+          "used": 15008319200
+        },
+        {
+          "total": 17071734784,
+          "binding": "polus-c4-ib.bmc.hpc.cs.msu.ru/0006:01:00.0",
+          "fraction": 0.8791,
+          "rank": 1,
+          "used": 15007187584
+        }
+      ]
+    ],
+    "steps": 8,
+    "efficiency": 60.4003662417485,
+    "speedup": 120.800732483497
+  }
+]

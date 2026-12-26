@@ -1,0 +1,146 @@
+# 01_OpenMP
+
+Сборка и отправка исходного run.lsf:
+g++ -O3 poisson.cpp -o poisson_seq
+g++ -O3 -fopenmp poisson.cpp -o poisson_omp
+bsub -q normal < run.lsf
+
+Параметры вычислений находятся в исходном run.lsf.
+
+
+# 02_MPI
+
+source /polusfs/setenv/setup.SMPI
+cd ~/stage2_mpi
+mpicxx -O3 -std=c++98 -o /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/repeat_stage2_6a87d63fc3f3/poisson_seq poisson_seq.cpp
+mpicxx -O3 -std=c++98 -o /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/repeat_stage2_6a87d63fc3f3/poisson_mpi poisson_mpi.cpp
+
+# По три последовательных измерения в каждом приложенном сценарии:
+bsub -q normal -n 16 -W 00:15 -o /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/repeat_stage2_6a87d63fc3f3/mpi_400x600_p16.out -e /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/repeat_stage2_6a87d63fc3f3/mpi_400x600_p16.err bash /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/repeat_stage2_6a87d63fc3f3/mpi_400x600_p16.sh
+bsub -q normal -n 2 -W 00:15 -o /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/repeat_stage2_6a87d63fc3f3/mpi_400x600_p2.out -e /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/repeat_stage2_6a87d63fc3f3/mpi_400x600_p2.err bash /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/repeat_stage2_6a87d63fc3f3/mpi_400x600_p2.sh
+bsub -q normal -n 4 -W 00:15 -o /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/repeat_stage2_6a87d63fc3f3/mpi_400x600_p4.out -e /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/repeat_stage2_6a87d63fc3f3/mpi_400x600_p4.err bash /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/repeat_stage2_6a87d63fc3f3/mpi_400x600_p4.sh
+bsub -q normal -n 8 -W 00:15 -o /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/repeat_stage2_6a87d63fc3f3/mpi_400x600_p8.out -e /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/repeat_stage2_6a87d63fc3f3/mpi_400x600_p8.err bash /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/repeat_stage2_6a87d63fc3f3/mpi_400x600_p8.sh
+bsub -q normal -n 16 -W 00:15 -o /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/repeat_stage2_6a87d63fc3f3/mpi_800x1200_p16.out -e /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/repeat_stage2_6a87d63fc3f3/mpi_800x1200_p16.err bash /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/repeat_stage2_6a87d63fc3f3/mpi_800x1200_p16.sh
+bsub -q normal -n 32 -W 00:15 -o /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/repeat_stage2_6a87d63fc3f3/mpi_800x1200_p32.out -e /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/repeat_stage2_6a87d63fc3f3/mpi_800x1200_p32.err bash /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/repeat_stage2_6a87d63fc3f3/mpi_800x1200_p32.sh
+bsub -q normal -n 4 -W 00:15 -o /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/repeat_stage2_6a87d63fc3f3/mpi_800x1200_p4.out -e /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/repeat_stage2_6a87d63fc3f3/mpi_800x1200_p4.err bash /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/repeat_stage2_6a87d63fc3f3/mpi_800x1200_p4.sh
+bsub -q normal -n 8 -W 00:15 -o /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/repeat_stage2_6a87d63fc3f3/mpi_800x1200_p8.out -e /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/repeat_stage2_6a87d63fc3f3/mpi_800x1200_p8.err bash /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/repeat_stage2_6a87d63fc3f3/mpi_800x1200_p8.sh
+bsub -q normal -n 1 -W 00:15 -o /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/repeat_stage2_6a87d63fc3f3/mpi_80x80_p1.out -e /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/repeat_stage2_6a87d63fc3f3/mpi_80x80_p1.err bash /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/repeat_stage2_6a87d63fc3f3/mpi_80x80_p1.sh
+bsub -q normal -n 2 -W 00:15 -o /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/repeat_stage2_6a87d63fc3f3/mpi_80x80_p2.out -e /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/repeat_stage2_6a87d63fc3f3/mpi_80x80_p2.err bash /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/repeat_stage2_6a87d63fc3f3/mpi_80x80_p2.sh
+bsub -q normal -n 4 -W 00:15 -o /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/repeat_stage2_6a87d63fc3f3/mpi_80x80_p4.out -e /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/repeat_stage2_6a87d63fc3f3/mpi_80x80_p4.err bash /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/repeat_stage2_6a87d63fc3f3/mpi_80x80_p4.sh
+bsub -q normal -n 1 -W 00:15 -o /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/repeat_stage2_6a87d63fc3f3/seq_400x600_p1.out -e /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/repeat_stage2_6a87d63fc3f3/seq_400x600_p1.err bash /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/repeat_stage2_6a87d63fc3f3/seq_400x600_p1.sh
+bsub -q normal -n 1 -W 00:15 -o /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/repeat_stage2_6a87d63fc3f3/seq_800x1200_p1.out -e /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/repeat_stage2_6a87d63fc3f3/seq_800x1200_p1.err bash /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/repeat_stage2_6a87d63fc3f3/seq_800x1200_p1.sh
+bsub -q normal -n 1 -W 00:15 -o /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/repeat_stage2_6a87d63fc3f3/seq_80x80_p1.out -e /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/repeat_stage2_6a87d63fc3f3/seq_80x80_p1.err bash /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/repeat_stage2_6a87d63fc3f3/seq_80x80_p1.sh
+
+# Первичная проверка полных решений:
+mpicxx -O3 -std=c++98 -o /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/auto_stage2_6a87d63fc3f3/poisson_seq poisson_seq.cpp
+mpicxx -O3 -std=c++98 -o /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/auto_stage2_6a87d63fc3f3/poisson_mpi poisson_mpi.cpp
+bsub -q normal -n 1 -W 00:15 -o /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/auto_stage2_6a87d63fc3f3/seq_80x80_p1.out -e /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/auto_stage2_6a87d63fc3f3/seq_80x80_p1.err /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/auto_stage2_6a87d63fc3f3/poisson_seq 80 80 1e-6 /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/auto_stage2_6a87d63fc3f3/seq_80x80_p1.txt
+mpisubmit.pl -p 1 -w 00:15 --stdout /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/auto_stage2_6a87d63fc3f3/mpi_80x80_p1.out --stderr /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/auto_stage2_6a87d63fc3f3/mpi_80x80_p1.err /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/auto_stage2_6a87d63fc3f3/poisson_mpi -- 80 80 1e-6 /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/auto_stage2_6a87d63fc3f3/mpi_80x80_p1.txt
+mpisubmit.pl -p 2 -w 00:15 --stdout /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/auto_stage2_6a87d63fc3f3/mpi_80x80_p2.out --stderr /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/auto_stage2_6a87d63fc3f3/mpi_80x80_p2.err /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/auto_stage2_6a87d63fc3f3/poisson_mpi -- 80 80 1e-6 /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/auto_stage2_6a87d63fc3f3/mpi_80x80_p2.txt
+mpisubmit.pl -p 4 -w 00:15 --stdout /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/auto_stage2_6a87d63fc3f3/mpi_80x80_p4.out --stderr /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/auto_stage2_6a87d63fc3f3/mpi_80x80_p4.err /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/auto_stage2_6a87d63fc3f3/poisson_mpi -- 80 80 1e-6 /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/auto_stage2_6a87d63fc3f3/mpi_80x80_p4.txt
+bsub -q normal -n 1 -W 00:15 -o /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/auto_stage2_6a87d63fc3f3/seq_400x600_p1.out -e /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/auto_stage2_6a87d63fc3f3/seq_400x600_p1.err /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/auto_stage2_6a87d63fc3f3/poisson_seq 400 600 1e-6 /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/auto_stage2_6a87d63fc3f3/seq_400x600_p1.txt
+mpisubmit.pl -p 2 -w 00:15 --stdout /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/auto_stage2_6a87d63fc3f3/mpi_400x600_p2.out --stderr /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/auto_stage2_6a87d63fc3f3/mpi_400x600_p2.err /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/auto_stage2_6a87d63fc3f3/poisson_mpi -- 400 600 1e-6 /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/auto_stage2_6a87d63fc3f3/mpi_400x600_p2.txt
+mpisubmit.pl -p 4 -w 00:15 --stdout /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/auto_stage2_6a87d63fc3f3/mpi_400x600_p4.out --stderr /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/auto_stage2_6a87d63fc3f3/mpi_400x600_p4.err /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/auto_stage2_6a87d63fc3f3/poisson_mpi -- 400 600 1e-6 /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/auto_stage2_6a87d63fc3f3/mpi_400x600_p4.txt
+mpisubmit.pl -p 8 -w 00:15 --stdout /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/auto_stage2_6a87d63fc3f3/mpi_400x600_p8.out --stderr /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/auto_stage2_6a87d63fc3f3/mpi_400x600_p8.err /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/auto_stage2_6a87d63fc3f3/poisson_mpi -- 400 600 1e-6 /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/auto_stage2_6a87d63fc3f3/mpi_400x600_p8.txt
+mpisubmit.pl -p 16 -w 00:15 --stdout /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/auto_stage2_6a87d63fc3f3/mpi_400x600_p16.out --stderr /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/auto_stage2_6a87d63fc3f3/mpi_400x600_p16.err /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/auto_stage2_6a87d63fc3f3/poisson_mpi -- 400 600 1e-6 /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/auto_stage2_6a87d63fc3f3/mpi_400x600_p16.txt
+bsub -q normal -n 1 -W 00:15 -o /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/auto_stage2_6a87d63fc3f3/seq_800x1200_p1.out -e /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/auto_stage2_6a87d63fc3f3/seq_800x1200_p1.err /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/auto_stage2_6a87d63fc3f3/poisson_seq 800 1200 1e-6 /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/auto_stage2_6a87d63fc3f3/seq_800x1200_p1.txt
+mpisubmit.pl -p 4 -w 00:15 --stdout /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/auto_stage2_6a87d63fc3f3/mpi_800x1200_p4.out --stderr /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/auto_stage2_6a87d63fc3f3/mpi_800x1200_p4.err /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/auto_stage2_6a87d63fc3f3/poisson_mpi -- 800 1200 1e-6 /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/auto_stage2_6a87d63fc3f3/mpi_800x1200_p4.txt
+mpisubmit.pl -p 8 -w 00:15 --stdout /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/auto_stage2_6a87d63fc3f3/mpi_800x1200_p8.out --stderr /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/auto_stage2_6a87d63fc3f3/mpi_800x1200_p8.err /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/auto_stage2_6a87d63fc3f3/poisson_mpi -- 800 1200 1e-6 /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/auto_stage2_6a87d63fc3f3/mpi_800x1200_p8.txt
+mpisubmit.pl -p 16 -w 00:15 --stdout /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/auto_stage2_6a87d63fc3f3/mpi_800x1200_p16.out --stderr /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/auto_stage2_6a87d63fc3f3/mpi_800x1200_p16.err /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/auto_stage2_6a87d63fc3f3/poisson_mpi -- 800 1200 1e-6 /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/auto_stage2_6a87d63fc3f3/mpi_800x1200_p16.txt
+mpisubmit.pl -p 32 -w 00:15 --stdout /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/auto_stage2_6a87d63fc3f3/mpi_800x1200_p32.out --stderr /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/auto_stage2_6a87d63fc3f3/mpi_800x1200_p32.err /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/auto_stage2_6a87d63fc3f3/poisson_mpi -- 800 1200 1e-6 /home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/stage2_mpi/auto_stage2_6a87d63fc3f3/mpi_800x1200_p32.txt
+
+
+# 03_MPI_OpenMP
+
+# Сборка и фактически использованные команды вычислений.
+# Ресурсы LSF: normal; один эксклюзивный узел, 4 процессорных слота.
+# Команды mpiexec и taskset ниже исполнялись внутри этого выделения.
+source /polusfs/setenv/setup.SMPI
+cd /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_stage3repeat_da4189423448
+export OMP_DYNAMIC=FALSE
+export OMP_PROC_BIND=FALSE
+export OMP_WAIT_POLICY=PASSIVE
+unset XLSMPOPTS
+
+mpicxx -O3 -std=c++98 poisson_serial.cpp -o poisson_serial
+mpicxx -O3 -std=c++98 -qsmp=omp poisson_hybrid.cpp -o poisson_hybrid
+
+# Команды внутри выделения LSF. Рабочий каталог и пути сохранены из журналов.
+# Измерения времени: 10 повторений каждой команды.
+
+OMP_NUM_THREADS=1 mpiexec -n 2 --map-by core --bind-to core --report-bindings /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_stage3repeat_da4189423448/poisson_hybrid 400 600 1e-6 -
+OMP_NUM_THREADS=2 mpiexec -n 2 --map-by core --bind-to core --report-bindings /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_stage3repeat_da4189423448/poisson_hybrid 400 600 1e-6 -
+OMP_NUM_THREADS=4 mpiexec -n 2 --map-by core --bind-to core --report-bindings /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_stage3repeat_da4189423448/poisson_hybrid 400 600 1e-6 -
+OMP_NUM_THREADS=8 mpiexec -n 2 --map-by core --bind-to core --report-bindings /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_stage3repeat_da4189423448/poisson_hybrid 400 600 1e-6 -
+OMP_NUM_THREADS=1 mpiexec -n 4 --map-by core --bind-to core --report-bindings /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_stage3repeat_da4189423448/poisson_hybrid 800 1200 1e-6 -
+OMP_NUM_THREADS=2 mpiexec -n 4 --map-by core --bind-to core --report-bindings /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_stage3repeat_da4189423448/poisson_hybrid 800 1200 1e-6 -
+OMP_NUM_THREADS=4 mpiexec -n 4 --map-by core --bind-to core --report-bindings /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_stage3repeat_da4189423448/poisson_hybrid 800 1200 1e-6 -
+OMP_NUM_THREADS=8 mpiexec -n 4 --map-by core --bind-to core --report-bindings /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_stage3repeat_da4189423448/poisson_hybrid 800 1200 1e-6 -
+OMP_NUM_THREADS=4 mpiexec -n 1 --map-by core --bind-to core --report-bindings /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_stage3repeat_da4189423448/poisson_hybrid 80 80 1e-6 -
+OMP_NUM_THREADS=4 mpiexec -n 2 --map-by core --bind-to core --report-bindings /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_stage3repeat_da4189423448/poisson_hybrid 80 80 1e-6 -
+OMP_NUM_THREADS=1 taskset -c 0 /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_stage3repeat_da4189423448/poisson_serial 400 600 1e-6 -
+OMP_NUM_THREADS=1 taskset -c 0 /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_stage3repeat_da4189423448/poisson_serial 800 1200 1e-6 -
+OMP_NUM_THREADS=1 taskset -c 0 /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_stage3repeat_da4189423448/poisson_serial 80 80 1e-6 -
+
+# Полные решения для проверки правильности (без лимита в 8 итераций).
+
+OMP_NUM_THREADS=4 mpiexec -n 1 --map-by core --bind-to core --report-bindings /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_stage3repeat_da4189423448/poisson_hybrid 20 20 1e-6 /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_stage3repeat_da4189423448/results/check_hybrid_20_20_p1_t4.txt
+OMP_NUM_THREADS=4 mpiexec -n 2 --map-by core --bind-to core --report-bindings /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_stage3repeat_da4189423448/poisson_hybrid 20 20 1e-6 /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_stage3repeat_da4189423448/results/check_hybrid_20_20_p2_t4.txt
+OMP_NUM_THREADS=2 mpiexec -n 4 --map-by core --bind-to core --report-bindings /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_stage3repeat_da4189423448/poisson_hybrid 20 20 1e-6 /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_stage3repeat_da4189423448/results/check_hybrid_20_20_p4_t2.txt
+OMP_NUM_THREADS=4 mpiexec -n 1 --map-by core --bind-to core --report-bindings /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_stage3repeat_da4189423448/poisson_hybrid 23 17 1e-6 /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_stage3repeat_da4189423448/results/check_hybrid_23_17_p1_t4.txt
+OMP_NUM_THREADS=4 mpiexec -n 2 --map-by core --bind-to core --report-bindings /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_stage3repeat_da4189423448/poisson_hybrid 23 17 1e-6 /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_stage3repeat_da4189423448/results/check_hybrid_23_17_p2_t4.txt
+OMP_NUM_THREADS=2 mpiexec -n 4 --map-by core --bind-to core --report-bindings /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_stage3repeat_da4189423448/poisson_hybrid 23 17 1e-6 /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_stage3repeat_da4189423448/results/check_hybrid_23_17_p4_t2.txt
+OMP_NUM_THREADS=4 mpiexec -n 1 --map-by core --bind-to core --report-bindings /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_stage3repeat_da4189423448/poisson_hybrid 80 80 1e-6 /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_stage3repeat_da4189423448/results/check_hybrid_80_80_p1_t4.txt
+OMP_NUM_THREADS=4 mpiexec -n 2 --map-by core --bind-to core --report-bindings /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_stage3repeat_da4189423448/poisson_hybrid 80 80 1e-6 /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_stage3repeat_da4189423448/results/check_hybrid_80_80_p2_t4.txt
+OMP_NUM_THREADS=2 mpiexec -n 4 --map-by core --bind-to core --report-bindings /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_stage3repeat_da4189423448/poisson_hybrid 80 80 1e-6 /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_stage3repeat_da4189423448/results/check_hybrid_80_80_p4_t2.txt
+OMP_NUM_THREADS=1 taskset -c 0 /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_stage3repeat_da4189423448/poisson_serial 20 20 1e-6 /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_stage3repeat_da4189423448/results/check_serial_20_20.txt
+OMP_NUM_THREADS=1 taskset -c 0 /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_stage3repeat_da4189423448/poisson_serial 23 17 1e-6 /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_stage3repeat_da4189423448/results/check_serial_23_17.txt
+OMP_NUM_THREADS=1 taskset -c 0 /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_stage3repeat_da4189423448/poisson_serial 80 80 1e-6 /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_stage3repeat_da4189423448/results/check_serial_80_80.txt
+
+
+# 04_MPI_CUDA
+
+# Сборка и фактически использованные команды вычислений.
+# Ресурсы LSF: normal; один эксклюзивный узел, 20 процессорных слотов, 2 GPU exclusive_process, без MPS.
+# Команды mpiexec и taskset ниже исполнялись внутри этого выделения.
+source /polusfs/setenv/setup.SMPI
+cd /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6
+export OMP_DYNAMIC=FALSE
+export OMP_PROC_BIND=FALSE
+export OMP_WAIT_POLICY=PASSIVE
+unset XLSMPOPTS
+
+make ARCH=sm_60 HOST_COMP=mpicc OMPFLAG=-qsmp=omp poisson_serial poisson_omp poisson_mpi_profile poisson_hybrid poisson_cuda probe_gpu
+
+# Команды внутри выделения LSF. Рабочий каталог и пути сохранены из журналов.
+# Измерения времени: 3 повторения каждой команды; 8 итераций PCG.
+
+OMP_NUM_THREADS=1 mpiexec -n 2 --map-by core --bind-to core --report-bindings /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/poisson_cuda 17680 26520 1e-6 - 8
+OMP_NUM_THREADS=8 mpiexec -n 20 --map-by core --bind-to core --report-bindings /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/poisson_hybrid 17680 26520 1e-6 - 8
+OMP_NUM_THREADS=1 mpiexec -n 20 --map-by core --bind-to core --report-bindings /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/poisson_mpi_profile 17680 26520 1e-6 - 8
+OMP_NUM_THREADS=160 /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/poisson_omp 17680 26520 1e-6 - 8
+OMP_NUM_THREADS=1 taskset -c 0 /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/poisson_serial 17680 26520 1e-6 - 8
+
+# Полные решения для проверки правильности (без лимита в 8 итераций).
+
+OMP_NUM_THREADS=1 mpiexec -n 1 --map-by core --bind-to core --report-bindings /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/poisson_cuda 20 20 1e-6 /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/results/check_gpu1_20_20.txt
+OMP_NUM_THREADS=1 mpiexec -n 1 --map-by core --bind-to core --report-bindings /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/poisson_cuda 23 17 1e-6 /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/results/check_gpu1_23_17.txt
+OMP_NUM_THREADS=1 mpiexec -n 1 --map-by core --bind-to core --report-bindings /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/poisson_cuda 80 80 1e-6 /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/results/check_gpu1_80_80.txt
+OMP_NUM_THREADS=1 mpiexec -n 2 --map-by core --bind-to core --report-bindings /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/poisson_cuda 20 20 1e-6 /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/results/check_gpu2_20_20.txt
+OMP_NUM_THREADS=1 mpiexec -n 2 --map-by core --bind-to core --report-bindings /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/poisson_cuda 23 17 1e-6 /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/results/check_gpu2_23_17.txt
+OMP_NUM_THREADS=1 mpiexec -n 2 --map-by core --bind-to core --report-bindings /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/poisson_cuda 80 80 1e-6 /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/results/check_gpu2_80_80.txt
+OMP_NUM_THREADS=8 mpiexec -n 20 --map-by core --bind-to core --report-bindings /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/poisson_hybrid 20 20 1e-6 /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/results/check_hybrid20x8_20_20.txt
+OMP_NUM_THREADS=8 mpiexec -n 20 --map-by core --bind-to core --report-bindings /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/poisson_hybrid 23 17 1e-6 /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/results/check_hybrid20x8_23_17.txt
+OMP_NUM_THREADS=8 mpiexec -n 20 --map-by core --bind-to core --report-bindings /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/poisson_hybrid 80 80 1e-6 /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/results/check_hybrid20x8_80_80.txt
+OMP_NUM_THREADS=1 mpiexec -n 20 --map-by core --bind-to core --report-bindings /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/poisson_mpi_profile 20 20 1e-6 /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/results/check_mpi20_20_20.txt
+OMP_NUM_THREADS=1 mpiexec -n 20 --map-by core --bind-to core --report-bindings /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/poisson_mpi_profile 23 17 1e-6 /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/results/check_mpi20_23_17.txt
+OMP_NUM_THREADS=1 mpiexec -n 20 --map-by core --bind-to core --report-bindings /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/poisson_mpi_profile 80 80 1e-6 /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/results/check_mpi20_80_80.txt
+OMP_NUM_THREADS=160 /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/poisson_omp 20 20 1e-6 /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/results/check_openmp160_20_20.txt
+OMP_NUM_THREADS=160 /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/poisson_omp 23 17 1e-6 /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/results/check_openmp160_23_17.txt
+OMP_NUM_THREADS=160 /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/poisson_omp 80 80 1e-6 /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/results/check_openmp160_80_80.txt
+OMP_NUM_THREADS=1 taskset -c 0 /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/poisson_serial 20 20 1e-6 /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/results/check_serial_20_20.txt
+OMP_NUM_THREADS=1 taskset -c 0 /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/poisson_serial 23 17 1e-6 /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/results/check_serial_23_17.txt
+OMP_NUM_THREADS=1 taskset -c 0 /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/poisson_serial 80 80 1e-6 /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/results/check_serial_80_80.txt
+
+# Определение устройств CUDA:
+mpiexec -n 1 --map-by core --bind-to core --report-bindings /polusfs/home_edu/edu-cmc-skmodel26-604/edu-cmc-skmodel26-604-09/skm_cudafinal_f4dee3ff21c6/probe_gpu
