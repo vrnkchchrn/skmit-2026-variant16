@@ -1,0 +1,13 @@
+#BSUB -J omp
+#BSUB -W 00:15
+#BSUB -n 1
+#BSUB -R "span[hosts=1]"
+#BSUB -o omp.%J.out
+#BSUB -e omp.%J.err
+
+for m in 20 40 80; do ./poisson_seq $m $m; done
+for t in 1 4 16; do OMP_NUM_THREADS=$t ./poisson_omp 80 80; done
+./poisson_seq 400 600
+for t in 2 4 8 16; do OMP_NUM_THREADS=$t ./poisson_omp 400 600; done
+./poisson_seq 800 1200
+for t in 4 8 16 32; do OMP_NUM_THREADS=$t ./poisson_omp 800 1200; done

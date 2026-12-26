@@ -1,0 +1,6 @@
+Сборка и отправка исходного run.lsf:
+g++ -O3 poisson.cpp -o poisson_seq
+g++ -O3 -fopenmp poisson.cpp -o poisson_omp
+bsub -q normal < run.lsf
+
+Параметры вычислений находятся в исходном run.lsf.
